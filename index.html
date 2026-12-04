@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Salon booking demo · Studio Mira</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell" id="demo" aria-busy="true">
+    <header class="masthead">
+      <div>
+        <p class="studio">Studio Mira</p>
+        <h1>Salon booking demo</h1>
+      </div>
+      <button class="reset" id="reset" type="button">Reset demo</button>
+    </header>
+    <p class="notice">Demo: the bot runs in your browser with sample data; nothing is sent to Telegram.</p>
+    <p id="status" role="status">Loading sample schedule…</p>
+    <div class="workspace">
+      <section class="card" aria-labelledby="chat-title">
+        <header class="card-heading">
+          <h2 id="chat-title">Client chat</h2>
+          <div id="languages" class="languages" role="group" aria-label="Chat language">
+            <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" lang="ro" aria-label="Română" aria-pressed="false">RO</button>
+            <button type="button" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+          </div>
+        </header>
+        <div class="chat">
+          <header class="chat-heading">
+            <span class="avatar" aria-hidden="true">M</span>
+            <div><strong>Studio Mira</strong><small>Booking bot</small></div>
+          </header>
+          <div id="history" class="history" role="log" aria-label="Chat messages" tabindex="0"></div>
+          <div id="keyboard" class="keyboard" aria-label="Bot menu"></div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="schedule-title">
+        <header class="card-heading">
+          <h2 id="schedule-title">Salon schedule</h2>
+        </header>
+        <div id="panel" class="panel"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
