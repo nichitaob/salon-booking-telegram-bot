@@ -3,6 +3,8 @@
 Telegram bot that lets clients book a visit at a beauty salon without calling, plus a small web panel
 for the salon to see the day and manage it.
 
+**Live demo:** [nichitaob.github.io/salon-booking-telegram-bot](https://nichitaob.github.io/salon-booking-telegram-bot/) (the bot and the salon panel run in your browser with sample data: book a visit in the chat and watch it appear in the schedule).
+
 The bookings in the screenshot are sample data (`npm run seed`).
 
 ![Admin panel, one day](docs/admin-day-en.png)

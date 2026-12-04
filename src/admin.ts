@@ -14,11 +14,14 @@ const DAY_START = 8 * 60;
 const DAY_END = 21 * 60;
 const PX_PER_MIN = 1.1;
 
-interface Options {
+interface ScheduleOptions {
   db: Db;
+  onCancelledBySalon?: (bookingId: number) => Promise<void>;
+}
+
+interface Options extends ScheduleOptions {
   password: string;
   secret: string;
-  onCancelledBySalon?: (bookingId: number) => Promise<void>;
 }
 
 const same = (a: string, b: string) => {
@@ -58,6 +61,12 @@ export function createAdmin({ db, password, secret, onCancelledBySalon }: Option
     if ((await getSignedCookie(c, secret, "s")) !== "admin") return c.redirect("/login");
     await next();
   });
+
+  return app.route("/", createSchedule({ db, onCancelledBySalon }));
+}
+
+export function createSchedule({ db, onCancelledBySalon }: ScheduleOptions) {
+  const app = new Hono();
 
   app.get("/", (c) => {
     const today = nowIn(salon.timezone).day;

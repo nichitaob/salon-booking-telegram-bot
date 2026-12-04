@@ -10,7 +10,8 @@
     "dev": "node --env-file-if-exists=.env --watch src/main.ts",
     "seed": "node --env-file-if-exists=.env src/seed.ts",
     "test": "node --test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "demo:build": "tsc -p demo && node demo/build.mjs"
   },
   "dependencies": {
     "@hono/node-server": "2.1.8",
@@ -19,6 +20,8 @@
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "esbuild": "0.28.2",
+    "sql.js": "1.14.1",
     "typescript": "7.0.2"
   }
 }
